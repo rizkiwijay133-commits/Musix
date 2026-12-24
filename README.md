@@ -1,47 +1,97 @@
-<div align="center">
+# MUSIX
 
-<img src="assets/banner.svg" width="100%" alt="Karakter anime menyapa pengunjung profil rizkiwijay133">
+Music player di terminal: cari lagu di YouTube Music, putar lewat mpv, dengan lirik sinkron (LRCLIB).
 
-<img src="https://komarev.com/ghpvc/?username=rizkiwijay133-commits&style=for-the-badge&color=ff5f9e&label=KAMU+PENGUNJUNG+KE" alt="penghitung pengunjung">
+## Pasang cepat (satu perintah)
 
-<img src="assets/divider.svg" width="100%" alt="">
+Termux atau Debian/Ubuntu:
 
-<img src="assets/h-about.svg" width="100%" alt="Tentang Aku">
-
-</div>
-
-```yaml
-nama      : rizkiwijay133
-markas    : Termux
-bahasa    : Python
-lagi-bikin: MUSIX, pemutar musik di terminal
+```bash
+curl -fsSL https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.sh | sh
 ```
 
-<div align="center">
+Termux yang belum punya curl: `pkg install curl` dulu.
 
-<img src="assets/divider.svg" width="100%" alt="">
-<img src="assets/h-project.svg" width="100%" alt="Proyek">
+### Windows
 
-<a href="https://github.com/rizkiwijay133-commits/Musix"><img src="assets/musix.svg" width="100%" alt="MUSIX, music player terminal"></a>
+1. Buka [MUSIX-Windows.bat](MUSIX-Windows.bat), lalu klik ikon **Download raw file**.
+2. Klik dua kali file itu. Kalau muncul peringatan biru, pilih **More info → Run anyway**. Kalau Windows minta izin, klik **Yes**.
 
-<img src="assets/divider.svg" width="100%" alt="">
-<img src="assets/h-tools.svg" width="100%" alt="Senjata Andalan">
+Atau lewat CMD:
 
-![Python](https://img.shields.io/badge/Python-2e2a5c?style=for-the-badge&logo=python&logoColor=7ee8fa)
-![Termux](https://img.shields.io/badge/Termux-2e2a5c?style=for-the-badge&logo=gnubash&logoColor=ff8fbd)
-![Git](https://img.shields.io/badge/Git-2e2a5c?style=for-the-badge&logo=git&logoColor=ffd166)
-![GitHub](https://img.shields.io/badge/GitHub-2e2a5c?style=for-the-badge&logo=github&logoColor=white)
-![MPV](https://img.shields.io/badge/MPV-2e2a5c?style=for-the-badge&logo=mpv&logoColor=b99af5)
+```bat
+curl -fLo musix.bat https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/MUSIX-Windows.bat && musix.bat
+```
 
-<img src="assets/divider.svg" width="100%" alt="">
-<img src="assets/h-stats.svg" width="100%" alt="Status Karakter">
+Pertama kali akan memasang semuanya. Berikutnya klik dua kali **MUSIX** di Desktop, atau ketik `musix` di CMD.
 
-![Followers](https://img.shields.io/github/followers/rizkiwijay133-commits?style=for-the-badge&color=ff5f9e&labelColor=2e2a5c)
-![Stars](https://img.shields.io/github/stars/rizkiwijay133-commits?style=for-the-badge&color=ffb703&labelColor=2e2a5c)
-![Last commit](https://img.shields.io/github/last-commit/rizkiwijay133-commits/Musix?style=for-the-badge&color=8f6cf0&labelColor=2e2a5c&label=update+Musix)
+Di Termux/Linux, setelah selesai cukup ketik `musix`. Jalankan perintah yang sama untuk update.
 
-<img src="assets/divider.svg" width="100%" alt="">
+## Instalasi manual
 
-<img src="assets/footer.svg" width="100%" alt="Makasih udah mampir">
+### Termux (Android)
+Pakai Termux dari F-Droid atau GitHub.
 
-</div>
+```bash
+pkg update && pkg upgrade
+pkg install python python-pip mpv nodejs git
+git clone https://github.com/rizkiwijay133-commits/musix.git
+cd musix
+pip install -U -r requirements.txt
+python -m musix
+```
+
+### Linux (Debian/Ubuntu)
+YouTube butuh Deno (atau Node.js 22+).
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv mpv git curl unzip
+curl -fsSL https://deno.land/install.sh | sh
+# buka terminal baru setelah Deno terpasang
+git clone https://github.com/rizkiwijay133-commits/musix.git
+cd musix
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -U -r requirements.txt
+python -m musix
+```
+
+## Menjalankan lagi
+- Termux: `cd ~/musix && python -m musix`
+- Linux: `cd musix && source .venv/bin/activate && python -m musix`
+- Windows: klik dua kali `MUSIX-Windows.bat`
+
+## Update
+
+```bash
+git pull
+pip install -U -r requirements.txt
+```
+
+## Tombol
+
+| Tombol | Fungsi |
+|---|---|
+| `/` | Cari lagu |
+| `Enter` | Putar / pilih |
+| `←` `→` / `↑` `↓` | Pindah panel / pilih |
+| `Space` | Jeda / lanjut |
+| `N` `P` | Lagu berikut / sebelumnya |
+| `+` `-` | Volume |
+| `S` `R` | Shuffle / Repeat |
+| `F` `A` | Simpan ke Library / tambah antrean |
+| `[` `]` | Geser sinkron lirik |
+| `Q` | Kembali / keluar |
+
+## Masalah umum
+- Lagu gagal diputar: `pip install -U yt-dlp yt-dlp-ejs`
+- Lirik tidak muncul: lagunya belum ada di LRCLIB.
+- Windows `No module named curses`: `python -m pip install windows-curses`
+
+## Catatan
+- ytmusicapi dan yt-dlp tidak resmi. Streaming YouTube lewat alat pihak ketiga bertentangan dengan Ketentuan Layanan YouTube; pakai dengan risiko sendiri. Proyek ini tidak berafiliasi dengan Google.
+- Ada easter egg: MUSIX bisa membuat satu file teks kecil di folder Download/home.
+
+## Lisensi
+MIT
