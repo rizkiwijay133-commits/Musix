@@ -12,13 +12,23 @@ curl -fsSL https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/in
 
 Termux yang belum punya curl: `pkg install curl` dulu.
 
-Windows, cara termudah: unduh `MUSIX-Windows.bat` dari repo ini lalu klik dua kali.
+### Windows
 
-Atau lewat PowerShell:
+**Cara 1, klik dua kali**
 
-```powershell
-irm https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.ps1 | iex
+1. Buka [MUSIX-Windows.bat](MUSIX-Windows.bat), lalu klik ikon **Download raw file**.
+2. Klik dua kali file yang terunduh. Kalau muncul peringatan biru, pilih **More info → Run anyway**.
+
+**Cara 2, satu perintah**
+
+1. Tekan tombol **Windows**, ketik `cmd`, lalu Enter. Jangan "Run as administrator".
+2. Salin perintah ini, tempel, lalu Enter (bisa di CMD maupun PowerShell):
+
+```bat
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.ps1 | iex"
 ```
+
+3. Setelah tertulis "Selesai", buka jendela baru lalu ketik `musix`.
 
 Setelah selesai, cukup ketik `musix`. Jalankan perintah yang sama untuk update.
 
