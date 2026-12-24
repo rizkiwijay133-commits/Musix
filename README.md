@@ -12,7 +12,9 @@ curl -fsSL https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/in
 
 Termux yang belum punya curl: `pkg install curl` dulu.
 
-Windows (PowerShell, bukan CMD):
+Windows, cara termudah: unduh `MUSIX-Windows.bat` dari repo ini lalu klik dua kali.
+
+Atau lewat PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.ps1 | iex
