@@ -14,23 +14,18 @@ Termux yang belum punya curl: `pkg install curl` dulu.
 
 ### Windows
 
-**Cara 1, klik dua kali**
-
 1. Buka [MUSIX-Windows.bat](MUSIX-Windows.bat), lalu klik ikon **Download raw file**.
-2. Klik dua kali file yang terunduh. Kalau muncul peringatan biru, pilih **More info → Run anyway**.
+2. Klik dua kali file itu. Kalau muncul peringatan biru, pilih **More info → Run anyway**. Kalau Windows minta izin, klik **Yes**.
 
-**Cara 2, satu perintah**
-
-1. Tekan tombol **Windows**, ketik `cmd`, lalu Enter. Jangan "Run as administrator".
-2. Salin perintah ini, tempel, lalu Enter (bisa di CMD maupun PowerShell):
+Atau lewat CMD:
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.ps1 | iex"
+curl -fLo musix.bat https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/MUSIX-Windows.bat && musix.bat
 ```
 
-3. Setelah tertulis "Selesai", buka jendela baru lalu ketik `musix`.
+Pertama kali akan memasang semuanya. Berikutnya cukup klik dua kali file yang sama.
 
-Setelah selesai, cukup ketik `musix`. Jalankan perintah yang sama untuk update.
+Di Termux/Linux, setelah selesai cukup ketik `musix`. Jalankan perintah yang sama untuk update.
 
 ## Instalasi manual
 
@@ -62,26 +57,10 @@ pip install -U -r requirements.txt
 python -m musix
 ```
 
-### Windows (PowerShell)
-Pasang [Scoop](https://scoop.sh) dulu, lalu:
-
-```powershell
-scoop install git
-scoop bucket add extras
-scoop bucket add versions
-scoop install mpv deno versions/python313
-git clone https://github.com/rizkiwijay133-commits/musix.git
-cd musix
-& "$(scoop prefix python313)\python.exe" -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -U -r requirements.txt
-python -m musix
-```
-
 ## Menjalankan lagi
 - Termux: `cd ~/musix && python -m musix`
 - Linux: `cd musix && source .venv/bin/activate && python -m musix`
-- Windows: `cd musix; .venv\Scripts\Activate.ps1; python -m musix`
+- Windows: klik dua kali `MUSIX-Windows.bat`
 
 ## Update
 
