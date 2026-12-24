@@ -23,7 +23,7 @@ Atau lewat CMD:
 curl -fLo musix.bat https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/MUSIX-Windows.bat && musix.bat
 ```
 
-Pertama kali akan memasang semuanya. Berikutnya cukup klik dua kali file yang sama.
+Pertama kali akan memasang semuanya. Berikutnya klik dua kali **MUSIX** di Desktop, atau ketik `musix` di CMD.
 
 Di Termux/Linux, setelah selesai cukup ketik `musix`. Jalankan perintah yang sama untuk update.
 

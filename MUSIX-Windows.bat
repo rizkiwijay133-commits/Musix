@@ -1,4 +1,5 @@
 @echo off
+setlocal
 title MUSIX
 set "APP=%USERPROFILE%\.musix-app"
 set "PY=%APP%\.venv\Scripts\python.exe"
@@ -24,6 +25,10 @@ if exist "%APP%\.venv" rmdir /s /q "%APP%\.venv"
 "%BASE%" -m venv "%APP%\.venv" || goto gagal
 "%PY%" -m pip install -U -r "%APP%\requirements.txt" || goto gagal
 echo ok> "%APP%\.venv\ok"
+rem perintah "musix" di CMD dan ikon di Desktop
+copy /y "%~f0" "%LOCALAPPDATA%\Microsoft\WindowsApps\musix.bat" >nul 2>nul
+if exist "%USERPROFILE%\Desktop" copy /y "%~f0" "%USERPROFILE%\Desktop\MUSIX.bat" >nul 2>nul
+if exist "%OneDrive%\Desktop" copy /y "%~f0" "%OneDrive%\Desktop\MUSIX.bat" >nul 2>nul
 
 :run
 set "PYTHONPATH=%APP%"
