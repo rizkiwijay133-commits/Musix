@@ -1,33 +1,103 @@
 # MUSIX
-Music player terminal: cari di YouTube Music, putar lewat mpv, lirik sinkron (LRCLIB).
 
-## Instalasi
-Termux:
+Music player di terminal: cari lagu di YouTube Music, putar lewat mpv, dengan lirik sinkron (LRCLIB).
 
-    pkg update && pkg install python mpv nodejs git
+## Pasang cepat (satu perintah)
 
-Debian/Ubuntu (perlu deno atau Node.js 22+):
+Termux atau Debian/Ubuntu:
 
-    sudo apt install python3 python3-venv mpv nodejs git
-    python3 -m venv .venv && . .venv/bin/activate
+```bash
+curl -fsSL https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.sh | sh
+```
 
-Windows (PowerShell, scoop):
+Termux yang belum punya curl: `pkg install curl` dulu.
 
-    scoop bucket add extras
-    scoop install python mpv deno git
+Windows (PowerShell, bukan CMD):
 
-Semua platform, di folder proyek:
+```powershell
+irm https://raw.githubusercontent.com/rizkiwijay133-commits/Musix/main/install.ps1 | iex
+```
 
-    pip install -U -r requirements.txt
-    python -m musix
+Setelah selesai, cukup ketik `musix`. Jalankan perintah yang sama untuk update.
+
+## Instalasi manual
+
+### Termux (Android)
+Pakai Termux dari F-Droid atau GitHub.
+
+```bash
+pkg update && pkg upgrade
+pkg install python python-pip mpv nodejs git
+git clone https://github.com/rizkiwijay133-commits/musix.git
+cd musix
+pip install -U -r requirements.txt
+python -m musix
+```
+
+### Linux (Debian/Ubuntu)
+YouTube butuh Deno (atau Node.js 22+).
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv mpv git curl unzip
+curl -fsSL https://deno.land/install.sh | sh
+# buka terminal baru setelah Deno terpasang
+git clone https://github.com/rizkiwijay133-commits/musix.git
+cd musix
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -U -r requirements.txt
+python -m musix
+```
+
+### Windows (PowerShell)
+Pasang [Scoop](https://scoop.sh) dulu, lalu:
+
+```powershell
+scoop install git
+scoop bucket add extras
+scoop install python mpv deno
+git clone https://github.com/rizkiwijay133-commits/musix.git
+cd musix
+python -m pip install -U -r requirements.txt
+python -m musix
+```
+
+## Menjalankan lagi
+- Termux: `cd ~/musix && python -m musix`
+- Linux: `cd musix && source .venv/bin/activate && python -m musix`
+- Windows: `cd musix; python -m musix`
+
+## Update
+
+```bash
+git pull
+pip install -U -r requirements.txt
+```
 
 ## Tombol
-/ cari, Enter putar, ←→ panel, ↑↓ pilih, Space jeda, N/P lagu, +/- volume,
-S shuffle, R repeat, F library, A antrean, [ ] sinkron lirik, Q kembali
+
+| Tombol | Fungsi |
+|---|---|
+| `/` | Cari lagu |
+| `Enter` | Putar / pilih |
+| `←` `→` / `↑` `↓` | Pindah panel / pilih |
+| `Space` | Jeda / lanjut |
+| `N` `P` | Lagu berikut / sebelumnya |
+| `+` `-` | Volume |
+| `S` `R` | Shuffle / Repeat |
+| `F` `A` | Simpan ke Library / tambah antrean |
+| `[` `]` | Geser sinkron lirik |
+| `Q` | Kembali / keluar |
+
+## Masalah umum
+- Lagu gagal diputar: `pip install -U yt-dlp yt-dlp-ejs`
+- Lirik tidak muncul: lagunya belum ada di LRCLIB.
+- Windows `No module named curses`: `python -m pip install windows-curses`
 
 ## Catatan
-- ytmusicapi dan yt-dlp tidak resmi. Streaming YouTube lewat alat pihak ketiga bertentangan
-  dengan Ketentuan Layanan YouTube; pakai dengan risiko sendiri. Proyek ini tidak berafiliasi dengan Google.
-- Kalau lagu gagal diputar: pip install -U yt-dlp yt-dlp-ejs
-- Lirik hanya tampil bila tersedia di LRCLIB.
+- ytmusicapi dan yt-dlp tidak resmi. Streaming YouTube lewat alat pihak ketiga bertentangan dengan Ketentuan Layanan YouTube; pakai dengan risiko sendiri. Proyek ini tidak berafiliasi dengan Google.
 - Ada easter egg: MUSIX bisa membuat satu file teks kecil di folder Download/home.
+
+## Lisensi
+MIT
