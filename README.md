@@ -68,9 +68,12 @@ Pasang [Scoop](https://scoop.sh) dulu, lalu:
 ```powershell
 scoop install git
 scoop bucket add extras
-scoop install python mpv deno
+scoop bucket add versions
+scoop install mpv deno versions/python313
 git clone https://github.com/rizkiwijay133-commits/musix.git
 cd musix
+& "$(scoop prefix python313)\python.exe" -m venv .venv
+.venv\Scripts\Activate.ps1
 python -m pip install -U -r requirements.txt
 python -m musix
 ```
@@ -78,7 +81,7 @@ python -m musix
 ## Menjalankan lagi
 - Termux: `cd ~/musix && python -m musix`
 - Linux: `cd musix && source .venv/bin/activate && python -m musix`
-- Windows: `cd musix; python -m musix`
+- Windows: `cd musix; .venv\Scripts\Activate.ps1; python -m musix`
 
 ## Update
 

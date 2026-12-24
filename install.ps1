@@ -9,14 +9,16 @@ if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
 }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { scoop install git }
 scoop bucket add extras
-scoop install python mpv deno
+scoop bucket add versions
+scoop install mpv deno versions/python313
 
 $app = "$HOME\.musix-app"
 if (Test-Path "$app\.git") { git -C $app pull --ff-only }
 else { git clone https://github.com/rizkiwijay133-commits/Musix.git $app }
 Check
 
-python -m venv "$app\.venv"; Check
+if (Test-Path "$app\.venv") { Remove-Item "$app\.venv" -Recurse -Force }
+& "$(scoop prefix python313)\python.exe" -m venv "$app\.venv"; Check
 & "$app\.venv\Scripts\python.exe" -m pip install -U -r "$app\requirements.txt"; Check
 
 @"
